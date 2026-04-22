@@ -81,23 +81,23 @@ struct LinkedList {
     }
 
     // move first i elements back by x positions within the prefix of length i+x
-    // Equivalent to rotating the first K = i + x nodes left by x.
+    // Equivalent to rotating the first K = i + x nodes left by i.
     void moveback(int i, int x) {
         if (i <= 0 || x <= 0) return;
         if (i > len) return;
         int K = i + x;
         if (K > len) return;
 
-        x %= K;
-        if (x == 0) return;
+        int rot = i % K; // rotate left by i within first K
+        if (rot == 0) return;
 
-        // Find aTail = x-th node, bHead = x+1-th node, bTail = K-th node, and kNext = (K+1)-th
-        Node* aTail = head; // will move to x-th
-        for (int t = 1; t < x; ++t) aTail = aTail->next;
+        // Find aTail = rot-th node, bHead = rot+1-th node, bTail = K-th node, and kNext = (K+1)-th
+        Node* aTail = head; // will move to rot-th
+        for (int t = 1; t < rot; ++t) aTail = aTail->next;
         Node* bHead = aTail->next;
 
         Node* bTail = bHead;
-        for (int t = x + 1; t < K; ++t) bTail = bTail->next;
+        for (int t = rot + 1; t < K; ++t) bTail = bTail->next;
         Node* kNext = bTail->next;
 
         // Rewire: bTail -> head (A head), aTail -> kNext, head -> bHead
